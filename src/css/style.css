@@ -1,0 +1,101 @@
+:root {
+  --bg-base: #0a0b11;
+  --c1: #2a3894; /* آبی نیلی */
+  --c2: #2ebbca; /* سبز-آبی تیره */
+  --c3: #a73365; /* شرابی */
+  --blob-opacity: 0.4;
+  --text: #b3b3b3;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.185);
+  --hover-text: #ffffffd8;
+  --blue-hover: #00a2ffc7;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg-base: #f5f6fa;
+    --c1: #7288ff;
+    --c2: #37c1c9;
+    --c3: #b6295a;
+    --blob-opacity: 0.75;
+    --text: #bbbbbb;
+    --hover-text: #ffffffa9;
+
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(0, 0, 0, 0.07);
+    --bg-header: #ffffff2c;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg-base: #f5f6fa;
+  --c1: #92a2fd;
+  --c2: #00f2ff;
+  --c3: #ff85b0;
+  --blob-opacity: 0.75;
+  --text: #454546;
+  --hover-text: #070707;
+
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 0, 0, 0.07);
+  --bg-header: #ffffff2c;
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--bg-base);
+  transition: background-color 0.4s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--blob-opacity);
+  filter: blur(80px);
+  background:
+    radial-gradient(92vmax 60vmax at 10% 20%, var(--c1), transparent 70%),
+    radial-gradient(70vmax 80vmax at 95% 10%, var(--c2), transparent 70%),
+    radial-gradient(86vmax 86vmax at 60% 100%, var(--c3), transparent 50%);
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+}
+.btn {
+  padding: 1.5rem 2rem;
+
+  border-radius: 4rem;
+  color: #fff;
+  background-color: #ffffff7c;
+  text-align: center;
+  font-weight: bold;
+}
+.active {
+  padding: 1.5rem 2rem;
+  border-radius: 4rem;
+  color: #fff;
+  background-color: blue;
+  text-align: center;
+  font-weight: bold;
+}
