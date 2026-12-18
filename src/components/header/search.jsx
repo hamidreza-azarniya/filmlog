@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
+import { useLanguage } from "../../i18n/LanguageContext.jsx";
 
 const Search = ({ isOpen, close }) => {
   const inputRef = useRef(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -19,6 +21,9 @@ const Search = ({ isOpen, close }) => {
   return (
     <section
       onClick={close}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("search.label")}
       aria-hidden={!isOpen}
       className={`fixed inset-0 z-100 w-full h-full flex items-start justify-center p-6 bg-black/50 backdrop-blur-sm transition-all duration-300 ease-in-out ${
         isOpen
@@ -36,27 +41,33 @@ const Search = ({ isOpen, close }) => {
       >
         <div className="w-full flex justify-between items-center p-3 border-b border-solid border-(--card-border)">
           <div className="flex items-center gap-4 max-w-[80%] w-full">
-            <button className="border-none text-(--blue-hover)">
-              <i className="bi bi-search"></i>
+            <button
+              type="button"
+              aria-label={t("search.label")}
+              className="border-none text-(--blue-hover)"
+            >
+              <i className="bi bi-search" aria-hidden="true"></i>
             </button>
             <input
               ref={inputRef}
               type="text"
-              placeholder="Search titles, directors, cast..."
+              placeholder={t("search.placeholder")}
+              aria-label={t("search.placeholder")}
               className="block w-full border-none outline-none py-2 sm:text-xl"
             />
           </div>
           <button
+            type="button"
             onClick={close}
-            aria-label="Close search"
+            aria-label={t("search.close")}
             className="cursor-pointer transition-all duration-300 hover:text-(--blue-hover)"
           >
-            <i className="bi bi-x-lg"></i>
+            <i className="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </div>
         <div className="flex items-start py-8 px-4 w-full">
           <h2 className="sm:text-xl text-(--text) text-center">
-            Try "Halo", "Park" or "Mirror"
+            {t("search.suggestions")}
           </h2>
         </div>
       </div>

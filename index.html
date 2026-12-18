@@ -1,12 +1,23 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="src/css/app.css" />
-    <link rel="stylesheet" href="src/css/sytle.css" />
-    <title>filmweb</title>
+    <title>Film Log — Discover Cinema</title>
+    <script>
+      (function () {
+        try {
+          var language = localStorage.getItem("language");
+          if (language === "fa" || language === "en") {
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+          }
+        } catch (error) {
+          /* Storage may be blocked; the default English layout still works. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -4,12 +4,14 @@
   --c2: #2ebbca; /* سبز-آبی تیره */
   --c3: #a73365; /* شرابی */
   --blob-opacity: 0.4;
-  --text: #b3b3b3;
+  --text: #f0f0f0;
   --card-bg: rgba(255, 255, 255, 0.05);
   --card-border: rgba(255, 255, 255, 0.185);
   --hover-text: #ffffffd8;
   --blue-hover: #00a2ffc7;
   color-scheme: dark;
+  --img-bgcolor: #000000;
+  --black: #000000d3;
 }
 
 @media (prefers-color-scheme: light) {
@@ -21,7 +23,7 @@
     --blob-opacity: 0.75;
     --text: #bbbbbb;
     --hover-text: #ffffffa9;
-
+    --img-bgcolor: #ffffff;
     --card-bg: rgba(255, 255, 255, 0.7);
     --card-border: rgba(0, 0, 0, 0.07);
     --bg-header: #ffffff2c;
@@ -37,7 +39,7 @@
   --blob-opacity: 0.75;
   --text: #454546;
   --hover-text: #070707;
-
+  --img-bgcolor: #ffffff;
   --card-bg: rgba(255, 255, 255, 0.7);
   --card-border: rgba(0, 0, 0, 0.07);
   --bg-header: #ffffff2c;
@@ -74,6 +76,54 @@ body::before {
     radial-gradient(92vmax 60vmax at 10% 20%, var(--c1), transparent 70%),
     radial-gradient(70vmax 80vmax at 95% 10%, var(--c2), transparent 70%),
     radial-gradient(86vmax 86vmax at 60% 100%, var(--c3), transparent 50%);
+}
+
+html[lang="fa"] .brand-wordmark {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+html[lang="fa"] body {
+  font-family:
+    "Vazirmatn Variable", "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: normal;
+}
+
+html[lang="fa"] .hero-title {
+  line-height: 1.3;
+}
+
+html[lang="fa"] .hero-description {
+  line-height: 1.9;
+}
+
+.lang-switch:focus-visible {
+  outline: 2px solid var(--blue-hover);
+  outline-offset: 3px;
+}
+
+/* Gentle fade when the locale changes; opacity only so fixed elements stay fixed. */
+@keyframes language-fade-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.language-fade {
+  animation: language-fade-in 0.32s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-fade {
+    animation: none;
+  }
 }
 
 .card {

@@ -1,36 +1,23 @@
+import { useLanguage } from "../../i18n/LanguageContext.jsx";
+import { navLinks } from "./navLinks.js";
+
 const DesktopNav = () => {
+  const { t } = useLanguage();
+
   return (
-    <nav className="hidden lg:flex items-center text-(--text) gap-6 font-bold text-xl">
-      <a
-        href="#"
-        className="transition-all duration-500 hover:text-(--blue-hover)"
-      >
-        Home
-      </a>
-      <a
-        href="#"
-        className="transition-all duration-500 hover:text-(--blue-hover)"
-      >
-        Discover
-      </a>
-      <a
-        href="#"
-        className="transition-all duration-500 hover:text-(--blue-hover)"
-      >
-        Genres
-      </a>
-      <a
-        href="#"
-        className="transition-all duration-500 hover:text-(--blue-hover)"
-      >
-        Top Rated
-      </a>
-      <a
-        href="#"
-        className="transition-all duration-500 hover:text-(--blue-hover)"
-      >
-        Collections
-      </a>
+    <nav
+      aria-label={t("nav.ariaLabel")}
+      className="hidden lg:flex items-center text-(--text) gap-6 font-bold "
+    >
+      {navLinks.map(({ key, href }) => (
+        <a
+          key={key}
+          href={href}
+          className="transition-all duration-500 hover:text-(--blue-hover)"
+        >
+          {t(key)}
+        </a>
+      ))}
     </nav>
   );
 };
